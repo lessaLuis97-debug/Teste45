@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Jogo de Cartas - 16 Frente e Verso</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 200vh;
+      background: #0e1a2b;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 300px);
+      gap: 15px;
+    }
+
+    .card {
+      width: 300px;
+      height: 300px;
+      perspective: 2000px;
+      cursor: pointer;
+    }
+
+    .inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+
+    .card.flipped .inner {
+      transform: rotateY(180deg);
+    }
+
+    .front, .back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 10px;
+    }
+
+    .front {
+      background: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .back {
+      background: #4fc3f7;
+      transform: rotateY(180deg);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    img {
+      width: 90%;
+      height: 90%;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="grid" id="grid"></div>
+
+<script>
+  // 16 imagens da frente
+  const imagesFront = [
+    '1.png','2.png','3.png','4.png',
+    '5.png','6.png','7.png','8.png',
+    '9.png','10.png','11.png','12.png',
+    '13.png','14.png','15.png','16.png'
+  ];
+
+  // 16 imagens do verso
+  const imagesBack = [
+    '1v.png','2v.png','3v.png','4v.png',
+    '5v.png','6v.png','7v.png','8v.png',
+    '9v.png','10v.png','11v.png','12v.png',
+    '13v.png','14v.png','15v.png','16v.png'
+  ];
+
+  const grid = document.getElementById('grid');
+
+  for (let i = 0; i < 16; i++) {
+    const card = document.createElement('div');
+    card.classList.add('card');
+
+    card.innerHTML = `
+      <div class="inner">
+        <div class="front">
+          <img src="${imagesFront[i]}" />
+        </div>
+        <div class="back">
+          <img src="${imagesBack[i]}" />
+        </div>
+      </div>
+    `;
+
+    card.addEventListener('click', () => {
+      card.classList.toggle('flipped');
+    });
+
+    grid.appendChild(card);
+  }
+</script>
+
+</body>
+</html>
